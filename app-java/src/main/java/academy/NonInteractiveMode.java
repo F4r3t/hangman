@@ -12,10 +12,11 @@ public class NonInteractiveMode {
      * @param guess - строка с буквами для проверки (имитирует ввод пользователя)
      */
     public static void start(String word, String guess) {
+
         StringBuilder result_string = new StringBuilder();
         boolean answer = true;
         for (int i = 0; i < word.length(); i++) {
-            if (word.charAt(i) == guess.charAt(i))
+            if (guess.indexOf(word.charAt(i)) != -1)
                 result_string.append(word.charAt(i));
             else {
                 result_string.append('*');
