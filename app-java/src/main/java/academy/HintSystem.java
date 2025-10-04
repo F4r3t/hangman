@@ -29,24 +29,14 @@ public class HintSystem {
         HINTS.put("лес", "природная зона с деревьями");
         HINTS.put("река", "водный поток");
         HINTS.put("гора", "возвышенность земной поверхности");
-
+        // Можно доработать и добавить свои подсказки к словам
     }
 
     /**
      * Возвращает подсказку для слова или общую подсказку
      */
     public static String getHint(String word) {
-        return HINTS.getOrDefault(word.toLowerCase(),
-            "Попробуйте угадать буквы в этом слове из категории '" +
-                getWordCategory(word).getName() + "'");
-    }
-
-    /**
-     * Определяет категорию слова для общей подсказки
-     */
-    private static WordCategoryAndDictionary getWordCategory(String word) {
-        // В реальной реализации здесь была бы более сложная логика
-        return WordCategoryAndDictionary.ANIMALS; // временная заглушка
+        return HINTS.get(word.toLowerCase());
     }
 
     /**
