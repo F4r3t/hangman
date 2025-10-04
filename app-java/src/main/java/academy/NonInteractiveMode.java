@@ -11,7 +11,7 @@ public class NonInteractiveMode {
      * @param word  - загаданное слово
      * @param guess - строка с буквами для проверки (имитирует ввод пользователя)
      */
-    public static void run(String word, String guess) {
+    public static void start(String word, String guess) {
         StringBuilder result_string = new StringBuilder();
         boolean answer = true;
         for (int i = 0; i < word.length(); i++) {

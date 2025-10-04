@@ -53,7 +53,7 @@ public class Application implements Runnable {
             LOGGER.atInfo().log("Non-interactive testing mode enabled");
             var word = config.words()[0];
             var user_word = config.words()[1];
-            NonInteractiveMode.run(word, user_word);
+            NonInteractiveMode.start(word, user_word);
         } else {
             LOGGER.atInfo().log("Interactive mode enabled");
             InteractiveMode.start();

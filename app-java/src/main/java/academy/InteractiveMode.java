@@ -12,7 +12,7 @@ public class InteractiveMode {
         System.out.println("===================================");
 
         // Выбор категории
-        WordCategory category = selectCategory(scan);
+        WordCategoryAndDictionary category = selectCategory(scan);
 
         // Выбор сложности
         Difficulty difficulty = selectDifficulty(scan);
@@ -36,9 +36,10 @@ public class InteractiveMode {
 
             System.out.print("Введите букву или 'подсказка' для помощи: ");
             String input = scan.nextLine().toLowerCase().trim();
+            System.out.println();
 
             // Обработка специальных команд
-            if (input.equals("подсказка") || input.equals("help")) {
+            if (input.equals("подсказка")) {
                 handleHintCommand(game);
                 continue;
             }
@@ -139,9 +140,9 @@ public class InteractiveMode {
     /**
      * Выбор категории слов
      */
-    private static WordCategory selectCategory(Scanner scanner) {
+    private static WordCategoryAndDictionary selectCategory(Scanner scanner) {
         System.out.println("\nВыберите категорию слов:");
-        WordCategory[] categories = WordCategory.values();
+        WordCategoryAndDictionary[] categories = WordCategoryAndDictionary.values();
 
         for (int i = 0; i < categories.length; i++) {
             System.out.println((i + 1) + ". " + categories[i].getName() +
@@ -156,14 +157,14 @@ public class InteractiveMode {
             if (choice >= 1 && choice <= categories.length) {
                 return categories[choice - 1];
             } else if (choice == categories.length + 1) {
-                return WordCategory.getRandomCategory();
+                return WordCategoryAndDictionary.getRandomCategory();
             }
         } catch (NumberFormatException e) {
             // Проигнорируем и выберем случайную категорию
         }
 
         System.out.println("Будет выбрана случайная категория.");
-        return WordCategory.getRandomCategory();
+        return WordCategoryAndDictionary.getRandomCategory();
     }
 
     /**
@@ -199,7 +200,7 @@ public class InteractiveMode {
     /**
      * Выбирает случайное слово из категории
      */
-    public static String selectRandomWord(WordCategory category) {
+    protected static String selectRandomWord(WordCategoryAndDictionary category) {
         String[] words = category.getWords();
         Random random = new Random();
         return words[random.nextInt(words.length)];

@@ -11,11 +11,11 @@ public class GameEngine {
     private final Set<Character> guessedLetters;
     private final Set<Character> allGuessedLetters;
     private final Difficulty difficulty;
-    private final WordCategory category;
+    private final WordCategoryAndDictionary category;
     private int failedAttempts;
     private boolean hintUsed = false;
 
-    public GameEngine(String word, Difficulty difficulty, WordCategory category) {
+    public GameEngine(String word, Difficulty difficulty, WordCategoryAndDictionary category) {
         validateWord(word);
         this.word = word.toLowerCase();
         this.difficulty = difficulty;
@@ -27,7 +27,7 @@ public class GameEngine {
 
     // Старый конструктор для обратной совместимости
     public GameEngine(String word, int maxAttempts) {
-        this(word, Difficulty.MEDIUM, WordCategory.ANIMALS);
+        this(word, Difficulty.MEDIUM, WordCategoryAndDictionary.ANIMALS);
     }
 
     private void validateWord(String word) {
@@ -103,7 +103,7 @@ public class GameEngine {
         return difficulty;
     }
 
-    public WordCategory getCategory() {
+    public WordCategoryAndDictionary getCategory() {
         return category;
     }
 

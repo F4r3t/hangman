@@ -3,7 +3,7 @@ package academy;
 /**
  * Категория слов с определенной тематикой
  */
-public enum WordCategory {
+public enum WordCategoryAndDictionary {
     ANIMALS("Животные", new String[]{
         "кот", "собака", "тигр", "лось", "заяц", "волк", "лиса", "медведь",
         "олень", "бобр", "рысь", "енот", "зубр", "ягуар", "панда"
@@ -27,7 +27,7 @@ public enum WordCategory {
     private final String name;
     private final String[] words;
 
-    WordCategory(String name, String[] words) {
+    WordCategoryAndDictionary(String name, String[] words) {
         this.name = name;
         this.words = words;
     }
@@ -40,8 +40,8 @@ public enum WordCategory {
         return words;
     }
 
-    public static WordCategory getRandomCategory() {
-        WordCategory[] categories = values();
+    public static WordCategoryAndDictionary getRandomCategory() {
+        WordCategoryAndDictionary[] categories = values();
         return categories[(int) (Math.random() * categories.length)];
     }
 }
