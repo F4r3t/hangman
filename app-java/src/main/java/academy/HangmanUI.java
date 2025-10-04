@@ -1,13 +1,15 @@
-package academy.engine;
+package academy;
+
 /**
  * Класс для отрисовки виселицы в консоли
  * Рисует разные стадии в зависимости от количества ошибок
  */
-public class HangmanRenderer {
+public class HangmanUI {
     /**
      * Отрисовывает текущее состояние виселицы
+     *
      * @param remainingAttempts - оставшиеся попытки
-     * @param maxAttempts - максимальное количество попыток
+     * @param maxAttempts       - максимальное количество попыток
      */
     public static void render(int remainingAttempts, int maxAttempts) {
         // Вычисляем текущую стадию (сколько ошибок сделано)
