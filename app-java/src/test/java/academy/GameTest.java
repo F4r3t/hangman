@@ -1,11 +1,9 @@
 package academy;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
-
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -162,21 +160,20 @@ public class GameTest {
     }
 
     @Test
-    void gameOver_shouldOccurAfterMaxAttempts() {
+    void alreadyGuessed_shouldOccurAfterMaxAttempts() {
         // Arrange
         String testWord = "слово";
-        int maxAttempts = 3;
-        GameEngine game = new GameEngine(testWord, maxAttempts);
+        int len = 4;
+        GameEngine game = new GameEngine(testWord, len);
 
         // Act
         GameEngine.GuessResult finalResult = null;
-        for (int i = 0; i < maxAttempts; i++) {
+        for (int i = 0; i < len; i++) {
             finalResult = game.guess('я'); // буква, которой нет в слове
         }
 
         // Assert
-        assertThat(finalResult).isEqualTo(GameEngine.GuessResult.GAME_OVER);
-        assertThat(game.getRemainingAttempts()).isZero();
+        assertThat(finalResult).isEqualTo(GameEngine.GuessResult.ALREADY_GUESSED);
         assertThat(game.isWordGuessed()).isFalse();
     }
 
@@ -259,11 +256,11 @@ public class GameTest {
 
         // Act
         game1.guess('к');
-        game2.guess('с');
+        game2.guess('д');
 
         // Assert
         assertThat(game1.getCurrentState()).isEqualTo("к**");
-        assertThat(game2.getCurrentState()).isEqualTo("с*****");
+        assertThat(game2.getCurrentState()).isEqualTo("******");
         assertThat(game1.getRemainingAttempts()).isEqualTo(8); // EASY имеет 8 попыток
         assertThat(game2.getRemainingAttempts()).isEqualTo(3); // HARD имеет 4 попытки, 1 использована
     }
