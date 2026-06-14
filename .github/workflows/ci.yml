@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAVEN_CLI_OPTS: --batch-mode --no-transfer-progress
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app-java
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 24
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "24"
+          cache: maven
+          cache-dependency-path: app-java/pom.xml
+
+      - name: Build and run tests
+        run: ./mvnw $MAVEN_CLI_OPTS clean verify
+
+  validate:
+    name: Validate project configuration
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app-java
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 24
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "24"
+          cache: maven
+          cache-dependency-path: app-java/pom.xml
+
+      - name: Validate Maven project
+        run: ./mvnw $MAVEN_CLI_OPTS validate
+
+  acceptance:
+    name: Run acceptance tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build image and run acceptance tests
+        run: sh scripts/run_acceptance_tests.sh hangman-ci deploy/app-java/Dockerfile
